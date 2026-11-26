@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S. John Livingston</title>
+<meta name="description" content="S. John Livingston — Assistant Professor of Computer Science, The American College, Madurai. Research in remote-sensing image processing, multi-sensor image fusion and deep learning.">
+<meta property="og:title" content="S. John Livingston — Computer Science, The American College">
+<meta property="og:image" content="images/john-headshot.jpg">
+<meta property="og:description" content="Remote-sensing image processing, multi-sensor image fusion, deep learning. Publications, books and teaching videos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='34' height='34' rx='5' fill='%23c8203f'/%3E%3Crect x='24' y='24' width='34' height='34' rx='5' fill='%230e4d57'/%3E%3Crect x='24' y='24' width='16' height='16' fill='%23e8a33d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, credible faculty profile — a scientist who also teaches.
+   IDEA: a remote-sensing scene sheet: separate sensor bands fused into one image.
+   PICTURE: three spectral band tiles converging into a fused tile over terrain contours.
+   COLOUR and TYPE: false-colour crimson, deep lagoon teal, fusion gold on white; Space Grotesk + Inter.
+   LAYOUT: full-width teal hero band, then white sections with a left heading rail; sticky section links. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1517);--ink:light-dark(#13222a,#e7eeef);--mute:light-dark(#52646b,#9fb2b6);
+--line:light-dark(#dfe7e8,#22343a);--soft:light-dark(#f2f6f6,#122023);
+--teal:light-dark(#0e4d57,#0f3f47);--red:light-dark(#c8203f,#ff5c78);--gold:#e8a33d;--onteal:#f3f8f8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:19px;line-height:1.3}
+a{color:inherit}p{margin:0 0 1em;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:var(--teal);color:var(--onteal);border-bottom:1px solid #ffffff22}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 17px "Space Grotesk",sans-serif;flex:none}
+.brand svg{width:30px;height:30px}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.links a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:14.5px;opacity:.88}
+.links a:hover{background:#ffffff1a;opacity:1}
+/* hero */
+.hero{background:var(--teal);color:var(--onteal)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.02em}
+.role{font-size:19px;margin:14px 0 6px;font-weight:500}
+.hero p.lede{color:#d3e4e6;font-size:17px;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px;padding:0;list-style:none}
+.chips li{border:1px solid #ffffff40;border-radius:99px;padding:5px 13px;font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;font-size:15.5px}
+.btn.red{background:var(--red);color:#fff}.btn.ghost{border:1.5px solid #ffffff70;color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.scene{width:100%;height:auto;display:block;max-height:460px}
+/* sections */
+.sec{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,56px);border-top:1px solid var(--line)}
+.sec>header p{color:var(--mute);font-size:15px;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:8px}
+.stat{background:var(--soft);border-radius:14px;padding:18px}
+.stat b{display:block;font:700 clamp(30px,3.4vw,42px)/1 "Space Grotesk",sans-serif;color:var(--red)}
+.stat span{font-size:14px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px}
+.card p{color:var(--mute);font-size:15px;margin:6px 0 0}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tl time{font-weight:600;color:var(--teal);white-space:nowrap;font-size:15px}
+:root[data-theme=dark] .tl time{color:#7cc6cf}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tl time{color:#7cc6cf}}
+.tl small{display:block;color:var(--mute);font-size:14.5px}
+/* publications */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.f{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.f[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#q{flex:1 1 220px;min-height:44px;font-size:16px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.pubs{list-style:none;margin:0;padding:0}
+.pubs li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.pubs .y{font:700 18px "Space Grotesk",sans-serif;color:var(--red)}
+.pubs .t{font-weight:600}.pubs .m{color:var(--mute);font-size:14.5px}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:6px;background:var(--soft);color:var(--mute);margin-left:6px}
+.count{color:var(--mute);font-size:14px}
+/* youtube + books */
+.yt{background:var(--red);color:#fff;border-radius:18px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.yt p{color:#ffe3e8}.yt .btn{background:#fff;color:#b01836}
+.book{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start}
+.cover{width:72px;height:100px;border-radius:4px 8px 8px 4px;background:var(--teal);position:relative;box-shadow:4px 6px 0 var(--line)}
+.cover::after{content:"";position:absolute;left:10px;right:10px;top:16px;height:22px;background:var(--gold);border-radius:3px}
+.cover.r{background:var(--red)}
+.contact{background:var(--soft)}
+.portrait{position:relative;margin:0;justify-self:center;width:min(100%,400px);aspect-ratio:720/849}
+.portrait img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:18px;background:#fff;display:block;box-shadow:0 24px 48px #0004}
+.portrait .sq{position:absolute;width:58%;aspect-ratio:1;border-radius:18px}
+.portrait .a{left:-7%;top:-6%;background:var(--red)}.portrait .b{right:-7%;bottom:-6%;background:#5fb3bd}
+.scenebox{background:var(--teal);border-radius:18px;padding:18px 18px 4px;margin-bottom:18px}
+.scenebox .scene{max-height:380px;margin:0 auto}
+.aboutgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:start;margin-bottom:22px}
+.office{width:100%;height:auto;border-radius:16px;display:block;box-shadow:10px 10px 0 var(--gold);margin-right:10px;max-width:calc(100% - 10px)}
+.buy{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 16px;border-radius:10px;background:var(--red);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.buy:hover{filter:brightness(1.08)}
+@media(max-width:900px){.aboutgrid{grid-template-columns:minmax(0,1fr)}.office{max-width:340px}}
+@media(max-width:600px){.portrait{width:min(72%,300px);margin:18px auto 22px;order:-1}}
+.orc{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--ink);text-decoration:none}.orc:hover{text-decoration:underline}
+.cites{font-size:15px;color:var(--ink);display:flex;flex-wrap:wrap;gap:4px 18px}.cites span{white-space:nowrap}.cites small{flex-basis:100%}.cites b{font:700 22px 'Space Grotesk',sans-serif;color:var(--red)}.cites small{color:var(--mute)}
+.cit{display:inline-block;margin-top:4px;font-size:13px;font-weight:600;color:var(--teal);background:var(--soft);padding:2px 9px;border-radius:6px}
+footer{background:var(--teal);color:#cfe1e3;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}
+.tl li{grid-template-columns:minmax(0,1fr);gap:2px}.yt{grid-template-columns:minmax(0,1fr)}.brand span{display:none}
+.pubs li{grid-template-columns:48px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="34" height="34" rx="5" fill="#c8203f"/><rect x="24" y="24" width="34" height="34" rx="5" fill="#5fb3bd"/><rect x="24" y="24" width="16" height="16" fill="#e8a33d"/></svg><span>John Livingston</span></a>
+  <div class="links">
+    <a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#books">Books &amp; videos</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>S. John Livingston</h1>
+    <p class="role">Assistant Professor, Department of Computer Science<br>The American College, Madurai</p>
+    <p class="lede">I study how images from different sensors can be fused into one clearer picture of the Earth — combining remote sensing, image processing and deep learning — and I teach programming, databases and systems to the next generation of computer scientists.</p>
+    <ul class="chips"><li>Ph.D. scholar, Karunya Institute of Technology and Sciences</li><li>16 years in teaching</li><li>AMIE, Institution of Engineers (India)</li></ul>
+    <div class="cta">
+      <a class="btn red" href="https://www.youtube.com/@JohnLivingston-f6x">▶ YouTube channel</a>
+      <a class="btn ghost" href="https://orcid.org/0000-0002-7314-748X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#A6CE39"/><path fill="#fff" d="M7.6 17.3H6.2V7.5h1.4v9.8zm2.2-9.8h3.7c3.5 0 5 2.5 5 4.9 0 2.6-2 4.9-5 4.9H9.8V7.5zm1.4 8.5h2.2c3.2 0 3.9-2.4 3.9-3.6 0-2-1.3-3.6-3.9-3.6h-2.2V16zM7.8 5.5a.9.9 0 1 1-1.8 0 .9.9 0 0 1 1.8 0z"/></svg> ORCID</a>
+      <a class="btn ghost" href="https://scholar.google.com/citations?user=7mCI9coAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#4285F4"/><path fill="#fff" d="M12 5 4.5 10.5H8a4 4 0 1 0 8 0h3.5L12 5zm0 9.3a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg> Google Scholar</a>
+    </div>
+  </div>
+  <figure class="portrait">
+    <span class="sq a" aria-hidden="true"></span><span class="sq b" aria-hidden="true"></span>
+    <img src="images/john-headshot.jpg" width="720" height="849" alt="Portrait of S. John Livingston">
+  </figure>
+</div></header>
+
+<section class="band" id="about"><div class="wrap sec">
+  <header><h2>About</h2><p>Teacher, researcher and author.</p></header>
+  <div>
+    <div class="aboutgrid"><div>
+    <p>I have taught computer science since 2010 — at PSN Engineering College, at Karunya University for eight years, and since 2020 at The American College, Madurai. My classroom subjects span C, C++, operating systems, database management systems, microprocessors and cryptography.</p>
+    <p>My doctoral research at Karunya Institute of Technology and Sciences focuses on multi-sensor image fusion for remote-sensing imagery using deep learning. Alongside research, I write practical lab manuals and publish step-by-step teaching videos so students can learn at their own pace.</p>
+    </div><img class="office" src="images/john-office.jpg" width="720" height="828" alt="S. John Livingston at his desk in the Computer Science department" loading="lazy"></div>
+    <div class="stats">
+      <div class="stat"><b>16</b><span>journal papers</span></div>
+      <div class="stat"><b>19</b><span>publications in all</span></div>
+      <div class="stat"><b>36</b><span>student projects guided (29 UG, 7 PG)</span></div>
+      <div class="stat"><b>16</b><span>years of teaching</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="research"><div class="wrap sec">
+  <header><h2>Research</h2><p>Where images, intelligence and data meet.</p></header>
+  <div>
+  <div class="scenebox">  <svg class="scene"  viewBox="0 0 520 440" role="img" aria-label="Illustration: three sensor bands — visible, near-infrared and radar — fused into one image over terrain contours">
+    <defs>
+      <pattern id="px" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="none" stroke="#ffffff22"/></pattern>
+      <linearGradient id="fz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8a33d"/><stop offset=".55" stop-color="#c8203f"/><stop offset="1" stop-color="#5fb3bd"/></linearGradient>
+      <g id="tile"><path d="M0 30 L90 0 L180 30 L90 60Z"/></g>
+    </defs>
+    <g fill="none" stroke="#ffffff1f" stroke-width="1.4">
+      <ellipse cx="260" cy="350" rx="240" ry="70"/><ellipse cx="260" cy="350" rx="185" ry="52"/><ellipse cx="270" cy="348" rx="128" ry="35"/><ellipse cx="282" cy="346" rx="70" ry="18"/>
+    </g>
+    <g transform="translate(30 40)">
+      <use href="#tile" fill="#c8203f" opacity=".9"/><use href="#tile" fill="url(#px)"/>
+      <path d="M0 30 L90 60 L90 68 L0 38Z" fill="#7a1024"/><path d="M180 30 L90 60 L90 68 L180 38Z" fill="#9b142e"/>
+    </g>
+    <text x="220" y="80" fill="#f3f8f8" font-size="14" font-family="Inter">Visible bands</text>
+    <g transform="translate(30 130)">
+      <use href="#tile" fill="#5fb3bd" opacity=".95"/><use href="#tile" fill="url(#px)"/>
+      <path d="M0 30 L90 60 L90 68 L0 38Z" fill="#2f7e88"/><path d="M180 30 L90 60 L90 68 L180 38Z" fill="#3c939d"/>
+    </g>
+    <text x="220" y="170" fill="#f3f8f8" font-size="14" font-family="Inter">Near-infrared</text>
+    <g transform="translate(30 220)">
+      <use href="#tile" fill="#e8a33d"/><use href="#tile" fill="url(#px)"/>
+      <path d="M0 30 L90 60 L90 68 L0 38Z" fill="#a8701e"/><path d="M180 30 L90 60 L90 68 L180 38Z" fill="#c4862a"/>
+    </g>
+    <text x="220" y="260" fill="#f3f8f8" font-size="14" font-family="Inter">Radar (SAR)</text>
+    <g stroke="#f3f8f8" stroke-width="1.5" stroke-dasharray="4 5" fill="none" opacity=".7">
+      <path d="M210 100 C300 110 320 230 350 300"/><path d="M210 190 C290 200 320 250 350 305"/><path d="M210 280 C280 285 320 300 350 312"/>
+    </g>
+    <g transform="translate(230 290)">
+      <path d="M0 40 L120 0 L240 40 L120 80Z" fill="#00000033" transform="translate(6 12)"/>
+      <path d="M0 40 L120 0 L240 40 L120 80Z" fill="url(#fz)"/>
+      <path d="M0 40 L120 0 L240 40 L120 80Z" fill="url(#px)"/>
+      <path d="M0 40 L120 80 L120 90 L0 50Z" fill="#7a1024"/><path d="M240 40 L120 80 L120 90 L240 50Z" fill="#2f7e88"/>
+      <path d="M0 40 L120 0 L240 40" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>
+    </g>
+    <text x="350" y="420" fill="#f3f8f8" font-size="15" font-weight="600" font-family="Space Grotesk, Inter" text-anchor="middle">Fused image</text>
+  </svg></div>
+  <div class="grid2">
+    <div class="card"><h3>Remote sensing &amp; image fusion</h3><p>Fusing multispectral, hyperspectral and multi-resolution imagery into images that are richer than any single sensor.</p></div>
+    <div class="card"><h3>Deep learning for images</h3><p>Neural networks for image quality, segmentation and classification, including plant-disease detection.</p></div>
+    <div class="card"><h3>Big data science &amp; machine learning</h3><p>Applied ML for smart cities — water utilisation, air-quality monitoring and sensor networks.</p></div>
+    <div class="card"><h3>Cyber security &amp; Web3</h3><p>Security policy for emerging systems such as drones, and decentralised technologies.</p></div>
+  </div>
+  </div>
+</div></section>
+
+<section class="band" id="publications"><div class="wrap sec">
+  <header><h2>Publications</h2><p>Journals, conferences and book contributions.</p><p class="cites"><span><b>62</b> citations</span><span><b>3</b> h-index</span><span><b>2</b> i10-index</span><small>Google Scholar, November 2026</small></p><p><a class="orc" href="https://scholar.google.com/citations?user=7mCI9coAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#4285F4"/><path fill="#fff" d="M12 5 4.5 10.5H8a4 4 0 1 0 8 0h3.5L12 5zm0 9.3a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg> Google Scholar profile ↗</a><br><a class="orc" href="https://orcid.org/0000-0002-7314-748X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#A6CE39"/><path fill="#fff" d="M7.6 17.3H6.2V7.5h1.4v9.8zm2.2-9.8h3.7c3.5 0 5 2.5 5 4.9 0 2.6-2 4.9-5 4.9H9.8V7.5zm1.4 8.5h2.2c3.2 0 3.9-2.4 3.9-3.6 0-2-1.3-3.6-3.9-3.6h-2.2V16zM7.8 5.5a.9.9 0 1 1-1.8 0 .9.9 0 0 1 1.8 0z"/></svg> Full record on ORCID ↗</a></p></header>
+  <div>
+    <div class="tools" role="group" aria-label="Filter publications">
+      <button class="f" data-k="all" aria-pressed="true">All</button>
+      <button class="f" data-k="Journal" aria-pressed="false">Journals</button>
+      <button class="f" data-k="Conference" aria-pressed="false">Conferences</button>
+      <button class="f" data-k="Book" aria-pressed="false">Book</button>
+      <input id="q" type="search" placeholder="Search title, co-author or venue" aria-label="Search publications">
+    </div>
+    <p class="count" id="cnt" aria-live="polite"></p>
+    <ol class="pubs" id="pubs" reversed></ol>
+  </div>
+</div></section>
+
+<section class="band" id="books"><div class="wrap sec">
+  <header><h2>Books &amp; videos</h2><p>Practical learning material for students.</p></header>
+  <div>
+    <div class="grid2" style="margin-bottom:22px">
+      <div class="card book"><div class="cover" aria-hidden="true"></div><div><h3>Database Management Systems — Oracle Lab: 20 Beginner Experiments</h3><p>Lab manual for course 24COS1402. Available on Amazon Kindle; hardcover edition in preparation.</p><a class="buy" href="https://www.amazon.in/s?k=Database+Management+Systems+Oracle+Lab+20+Beginner+Experiments+John+Livingston&amp;i=digital-text">Get the Kindle ebook ↗</a></div></div>
+      <div class="card book"><div class="cover r" aria-hidden="true"></div><div><h3>Microprocessor &amp; Microcontroller — A Beginner's Practical Manual</h3><p>8085 and 8051 lab manual for course 24COS2502. Kindle and hardcover editions coming soon.</p><a class="buy" href="https://www.amazon.in/s?k=Microprocessor+Microcontroller+Beginner%27s+Practical+Manual+John+Livingston&amp;i=digital-text">Find it on Amazon ↗</a></div></div>
+    </div>
+    <div class="yt">
+      <div><h3 style="font-size:24px">Learn with me on YouTube</h3><p style="margin:8px 0 0">Live, step-by-step demonstrations of every lab experiment — starting with the Oracle DBMS series — so you can follow along at your own pace.</p></div>
+      <a class="btn" href="https://www.youtube.com/@JohnLivingston-f6x">▶ Visit @JohnLivingston-f6x</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap sec">
+  <header><h2>Experience</h2><p>Teaching, leadership and education.</p></header>
+  <div>
+    <ol class="tl">
+      <li><time>2020 – present</time><div><b>Assistant Professor</b>, The American College, Madurai<small>Resource person, IQAC workshop on basic computing skills for non-teaching staff; organising committee, Young Student Scientist Programme.</small></div></li>
+      <li><time>2012 – 2020</time><div><b>Assistant Professor</b>, Karunya University, Coimbatore<small>IBM Big Data Centre of Excellence Coordinator and Oracle Certification Coordinator (2018–2020); Outreach Club Coordinator; student counsellor and mentor.</small></div></li>
+      <li><time>2010 – 2012</time><div><b>Lecturer</b>, PSN Engineering College<small>Department in-charge (ECE) and student project coordinator.</small></div></li>
+      <li><time>2007 – 2008</time><div><b>Technical Support Engineer</b>, Slash Support Solution Pvt Ltd</div></li>
+    </ol>
+    <h3 style="margin:34px 0 4px">Education</h3>
+    <ol class="tl">
+      <li><time>Pursuing</time><div><b>Ph.D., Computer Science and Engineering</b><small>Karunya Institute of Technology and Sciences, Coimbatore</small></div></li>
+      <li><time>2010</time><div><b>M.Tech., Computer Science and Engineering</b><small>Karunya University, Coimbatore</small></div></li>
+      <li><time>2007</time><div><b>B.Tech., Information Technology</b><small>AK College of Engineering</small></div></li>
+      <li><time>2004</time><div><b>Diploma, Information Technology</b><small>AK Polytechnic College</small></div></li>
+    </ol>
+    <h3 style="margin:34px 0 12px">Certifications &amp; professional development</h3>
+    <div class="grid2">
+      <div class="card"><h3>Credentials</h3><p>RHCSA Rapid Track (Red Hat) · Oracle Administration training · Associate Member, Institution of Engineers (India) · Best Paper Award, ICETET 2010</p></div>
+      <div class="card"><h3>Recent programmes</h3><p>Resource person: Introduction to Generative AI with Google Cloud (2023). Participant: Deep Learning for Image Processing FDP, DST–SERB (2021); Microsoft Azure AI Fundamentals, ICT Academy (2022); Recent Advancements in Computing Technology FDP (2023).</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap sec">
+  <header><h2>Contact</h2><p>For collaboration, guest lectures or student queries.</p></header>
+  <div class="grid2">
+    <div class="card" style="background:var(--bg)"><h3>Email</h3><p><a href="mailto:john.livi86@gmail.com">john.livi86@gmail.com</a></p></div>
+    <div class="card" style="background:var(--bg)"><h3>Google Scholar</h3><p><a href="https://scholar.google.com/citations?user=7mCI9coAAAAJ&amp;hl=en">scholar.google.com — John Livingston S</a></p></div>
+    <div class="card" style="background:var(--bg)"><h3>Office</h3><p>Department of Computer Science, The American College, Madurai, Tamil Nadu, India</p></div>
+    <div class="card" style="background:var(--bg)"><h3>YouTube</h3><p><a href="https://www.youtube.com/@JohnLivingston-f6x">youtube.com/@JohnLivingston-f6x</a></p></div>
+    <div class="card" style="background:var(--bg)"><h3>ORCID</h3><p><a href="https://orcid.org/0000-0002-7314-748X">orcid.org/0000-0002-7314-748X</a></p></div>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap"><span>© 2026 S. John Livingston · <a href="https://orcid.org/0000-0002-7314-748X">ORCID 0000-0002-7314-748X</a></span><span><a href="https://scholar.google.com/citations?user=7mCI9coAAAAJ&amp;hl=en">Google Scholar</a> · The American College, Madurai</span></div></footer>
+
+<script>
+{
+const P=[
+["Journal",2023,"An ensembled method for air quality monitoring and control using machine learning","S. J. Livingston, S. D. Kanmani, A. S. Ebenezer, D. Sam, A. Joshi","Measurement: Sensors (Elsevier), 30, 100914 · DOI 10.1016/j.measen.2023.100914",25,"https://doi.org/10.1016/j.measen.2023.100914"],
+["Journal",2019,"MIRAFS — Multi Image Resolution quality Acuminate Fusing System","S. John Livingston, K. Raimond","International Journal of Innovative Technology and Exploring Engineering, 8(10), 3031–3035"],
+["Journal",2019,"A hybrid approach for water utilization in smart cities using machine learning techniques","John Livingston, M. Raj Sandeep Simeon, Bommi Vikas, P. Hari Chandan","IJITEE, 8(6), 488–493",3],
+["Journal",2018,"D-ARCH: A detailed analysis of drone challenges, policy enforcements and security solutions","S. J. Livingston, P. H. Chandan, R. S. Simeon, B. Vikas","Journal of Computational and Theoretical Nanoscience, 15(9), 2842–2847",1],
+["Journal",2018,"DBac: Deadline based data collection using CSMA/CD and EDF scheduling in wireless sensor networks","A. Felix Arokya Jose, C. Anand Deva Durai, S. John Livingston","International Journal of Engineering and Technology (UAE), 7(3), 1956–1961"],
+["Journal",2018,"Experimental study of thermophysical properties of graphene water nanofluid below boiling temperature","M. Johnson, J. R. Bose, J. Livingston","International Journal of Mechanical Engineering and Technology, 9(10), 1423–1433",3],
+["Journal",2018,"REED: Reliable and efficient event detection in WSN using clustering and aggregation of data","A. Felix Arokya Jose, C. Anand Deva Durai, S. John Livingston, V. Jeyakrishnan","International Journal of Pure and Applied Mathematics, 119(17), 1237–1245"],
+["Conference",2014,"Hyperspectral imaging combined with PCA for discrimination of chemical pills","S. Babu, S. J. Livingston","ICECS 2014, IEEE · DOI 10.1109/ECS.2014.6892652",0,"https://doi.org/10.1109/ECS.2014.6892652"],
+["Journal",2014,"Image performance tuning using contrast enhancement method with quality evaluation","A. George, S. John Livingston","International Journal of Computational Engineering Research, 10(10), 58–63"],
+["Journal",2014,"A novel hybrid image quality assessment algorithm","S. John Livingston","International Journal of Applied Research, 4(4), 107–108"],
+["Journal",2014,"Analysis of two image segmentation schemes based on its error rate","P. Raghunandanan, S. John Livingston","IJRASET, 2(4), 47–52"],
+["Journal",2013,"A review on various graph cut based image segmentation schemes","Parvathy Raghunandanan, S. John Livingston","International Journal of Advances in Engineering Science and Technology, 2(3), 379–382",1],
+["Journal",2013,"A survey on full reference image quality assessment algorithms","Alphy George, S. John Livingston","International Journal of Research in Engineering and Technology, 2(12), 303–307",21],
+["Journal",2013,"A survey on efficient no-reference blur estimation methods","Deepa Maria Thomas, S. John Livingston","International Journal of Research in Engineering and Technology, 2(12), 201–205"],
+["Journal",2013,"A hybrid approach to unconstrained face recognition using biologically-inspired features","Remya Ravi, S. John Livingston","Innovation in Communication, Information and Computing (ICICIC'13), Vol. 373"],
+["Journal",2013,"Survey on region growing segmentation and classification for hyperspectral images","S. Arokia Jerome George, S. John Livingston","International Journal of Computer Applications, 62(13), 51–56",8],
+["Journal",2013,"Region growing segmentation and classification approach for integrating region objects","S. Arokia Jerome George, S. John Livingston","International Journal of Computer Science & Management Research, 2(3)"],
+["Conference",2010,"An efficient multispectral image compression using class adaptive KLT","S. John Livingston, P. Raviraj","ICETET 2010, Noorul Islam University · Best Paper Award"],
+["Book",0,"Improved fusion approach for classification and detection of papaya leaf diseases using machine learning model","S. John Livingston, K. Raimond","Abstract proceedings, International Conference on Data Transformation · ISBN 978-93-92995-49-1"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const list=document.getElementById('pubs'),cnt=document.getElementById('cnt'),q=document.getElementById('q'),btns=[...document.querySelectorAll('.f')];
+let k='all';
+const render=()=>{const s=q.value.trim().toLowerCase();
+ const r=P.filter(p=>(k==='all'||p[0]===k)&&(!s||(p[2]+' '+p[3]+' '+p[4]).toLowerCase().includes(s)));
+ cnt.textContent=r.length+' of '+P.length+' publications';
+ list.innerHTML=r.length?r.map(p=>`<li><span class="y">${p[1]||'—'}</span><div><div class="t">${esc(p[2])}<span class="tag">${esc(p[0])}</span></div><div class="m">${esc(p[3])}</div><div class="m"><i>${esc(p[4])}</i>${p[6]?` · <a href="${esc(p[6])}">Read paper ↗</a>`:''}</div>${p[5]?`<div class="cit">Cited by ${p[5]}</div>`:''}</div></li>`).join(''):'<li><span></span><div class="m">No publications match that search.</div></li>';};
+btns.forEach(b=>b.addEventListener('click',()=>{k=b.dataset.k;btns.forEach(x=>x.setAttribute('aria-pressed',x===b));render();}));
+q.addEventListener('input',render);
+render();
+}
+</script>
+</body>
+</html>
